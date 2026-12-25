@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Atelier — Member Entry</title>
+  <meta name="description" content="Sign in or create an account on the Atelier card-deck screen, with daylight and evening themes. Front-end demo." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Atelier — Member Entry" />
+  <meta property="og:description" content="Sign in or create an account on the Atelier card-deck screen, with daylight and evening themes. Front-end demo." />
+  <meta property="og:url" content="https://thuaks.github.io/Login-Page-6/" />
+  <meta property="og:image" content="https://thuaks.github.io/Login-Page-6/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    let t; try { t = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -16,7 +27,7 @@
       --card-ghost:  #F2D7A4;
       --ink:         #351016;
       --ink-2:       #7A3030;
-      --ink-3:       #B87070;
+      --ink-3:       #99545A;
       --accent:      #A52E36;
       --accent-h:    #351016;
       --gold:        #A66B2E;
@@ -44,7 +55,8 @@
       -webkit-font-smoothing: antialiased;
       display: grid;
       place-items: center;
-      min-height: 100dvh;
+      min-height: 100vh;
+      min-height: 100svh;
       padding: 24px 16px;
       overflow-x: hidden;
     }
@@ -148,8 +160,8 @@
       z-index: 4;
       pointer-events: none;
     }
-    .card--signin .card-edge { background: linear-gradient(90deg, #A52E36 0%, #E25454 55%, #FF806A 100%); }
-    .card--signup .card-edge { background: linear-gradient(90deg, #A66B2E 0%, #D1A450 55%, #F2D7A4 100%); }
+    .card--signin .card-edge { background: linear-gradient(90deg in oklab, #A52E36 0%, #E25454 55%, #FF806A 100%); }
+    .card--signup .card-edge { background: linear-gradient(90deg in oklab, #A66B2E 0%, #D1A450 55%, #F2D7A4 100%); }
 
     /* Interactive veil dims & activates the back card cleanly outside the inert subtree */
     .card-veil {
@@ -222,7 +234,7 @@
       padding: 3px 8px;
       border-radius: 5px;
       border: 1px solid var(--border);
-      font-size: 0.6rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       color: var(--ink-2);
@@ -347,7 +359,7 @@
       display: grid;
       place-items: center;
       border: 0;
-      border-radius: 7px;
+      border-radius: 4px;
       background: transparent;
       color: var(--ink-2);
       cursor: pointer;
@@ -355,7 +367,8 @@
     }
     .toggle-pw:hover { background: rgba(165,46,54,0.1); color: var(--ink); }
     .toggle-pw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .toggle-pw .is-hidden { display: none; }
+    .toggle-pw svg { grid-area: 1 / 1; transition: opacity 180ms ease, filter 180ms ease, transform 180ms var(--ease); }
+    .toggle-pw .is-hidden { opacity: 0; filter: blur(4px); transform: scale(0.7); }
 
     /* Checkbox */
     .check-row { margin: 2px 0 2px; }
@@ -565,6 +578,43 @@
       .btn-primary:hover, .btn-primary:active,
       .btn-oauth:hover, .btn-oauth:active { transform: none !important; }
     }
+  
+    .theme-btn { padding: 7px 14px; border: 0; border-radius: 999px; background: transparent; color: #F2D7A4;
+      font: 600 0.78rem 'DM Sans', system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+    .theme-btn:focus-visible { outline: 2px solid var(--gold-l); outline-offset: 2px; }
+    .folio-pill { white-space: nowrap; }
+
+    /* Evening theme: same hues, lamp turned down */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --desk: #120A02; --desk-mid: #2C1908;
+      --card-front: #2B1A1C; --card-back: #2A2116; --card-ghost: #4A3819;
+      --ink: #FFEDE6; --ink-2: #E5BDB8; --ink-3: #BE9190;
+      --border: rgba(255,229,222,0.16); --input-bg: #1C1112;
+      --success: #8FD3A6; --error: #FF9B93;
+    }
+    :root[data-theme="dark"] input:is([type="text"],[type="email"],[type="password"]) { background: var(--input-bg); border-color: rgba(255,229,222,0.2); }
+    :root[data-theme="dark"] input:focus { border-color: #FF9B93 !important; }
+    :root[data-theme="dark"] input[aria-invalid="true"] { border-color: var(--error) !important; }
+    :root[data-theme="dark"] .btn-oauth { background: rgba(255,255,255,0.06); }
+    :root[data-theme="dark"] .card-veil { background: rgba(18,10,2,0.45); }
+    :root[data-theme="dark"] .card { box-shadow: inset 0 1px 0 rgba(255,229,222,0.1), 0 24px 44px -18px #000; }
+    :root[data-theme="dark"] :is(.text-link, .eyebrow) { color: #FF9B93; }
+    :root[data-theme="dark"] :is(.text-link--gold, .eyebrow--gold) { color: #E5B968; }
+    :root[data-theme="dark"] .btn-primary, :root[data-theme="dark"] .brand-mark, :root[data-theme="dark"] .folio-pill.is-active, :root[data-theme="dark"] .check-box svg { color: #FFE5DE; }
+    :root[data-theme="dark"] .btn-primary:hover:not(:disabled) { background: #8A262E; }
+    :root[data-theme="dark"] .btn-primary--gold:hover:not(:disabled) { background: #8C5A25; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+    .btn-primary[aria-busy="true"] svg { display: none; }
+    .btn-primary[aria-busy="true"]::after { content: ""; width: 15px; height: 15px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.35); border-top-color: #fff; animation: spin 700ms linear infinite; }
+    @keyframes spin { to { transform: rotate(1turn); } }
+    .tick { vertical-align: -2px; margin-right: 6px; }
+    .tick polyline { stroke-dasharray: 1; animation: draw 420ms 80ms var(--ease) both; }
+    @keyframes draw { from { stroke-dashoffset: 1; } }
+    @media (prefers-reduced-motion: reduce) { .tick polyline, .toggle-pw svg { animation: none; transition: none; } }
+      html, body { overflow-x: clip; }
   </style>
 </head>
 <body>
@@ -581,7 +631,7 @@
           <header class="card-header">
             <div class="brand">
               <span class="brand-mark" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="12 2 22 12 12 22 2 12"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 12 12 22 2 12"/></svg>
               </span>
               <span class="brand-name">ATELIER</span>
             </div>
@@ -631,7 +681,7 @@
               <label class="check-label">
                 <input type="checkbox" id="rememberMe" checked />
                 <span class="check-box" aria-hidden="true">
-                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="2 6.5 4.8 9.2 10 3"/>
                   </svg>
                 </span>
@@ -641,7 +691,7 @@
 
             <button type="submit" class="btn-primary">
               <span class="btn-label">Sign In</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"/>
                 <polyline points="12 5 19 12 12 19"/>
               </svg>
@@ -684,7 +734,7 @@
           <header class="card-header">
             <div class="brand">
               <span class="brand-mark" style="background:var(--gold)" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="12 2 22 12 12 22 2 12"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 12 12 22 2 12"/></svg>
               </span>
               <span class="brand-name">ATELIER</span>
             </div>
@@ -760,7 +810,7 @@
 
             <button type="submit" class="btn-primary btn-primary--gold">
               <span class="btn-label">Create Account</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"/>
                 <polyline points="12 5 19 12 12 19"/>
               </svg>
@@ -800,6 +850,8 @@
       <button type="button" class="folio-pill is-active" data-switch="signin" aria-pressed="true">Sign In</button>
       <span class="folio-sep" aria-hidden="true"></span>
       <button type="button" class="folio-pill" data-switch="signup" aria-pressed="false">Create Account</button>
+      <span class="folio-sep" aria-hidden="true"></span>
+      <button type="button" class="theme-btn" id="themeBtn"></button>
     </nav>
   </main>
 
@@ -1286,6 +1338,7 @@
       statusEl.textContent = message;
       statusEl.classList.remove('is-error', 'is-success');
       if (type) statusEl.classList.add(type);
+        if (type === 'is-success') statusEl.insertAdjacentHTML('afterbegin', '<svg class="tick" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline pathLength="1" points="20 6 9 17 4 12"/></svg>');
       syncDeckHeight();
     }
 
@@ -1389,7 +1442,7 @@
       pendingText: 'Signing in…',
       successMessage: f => {
         const email = f.querySelector('#si-email')?.value.trim() || 'member';
-        return `Signed in as ${email}.`;
+        return `Demo only: details for ${email} look valid.`;
       }
     });
 
@@ -1399,7 +1452,7 @@
       pendingText: 'Creating account…',
       successMessage: f => {
         const name = f.querySelector('#su-name')?.value.trim() || 'member';
-        return `Welcome, ${name}. Your account is ready.`;
+        return `Demo only: details for ${name} look valid.`;
       }
     });
 
@@ -1409,7 +1462,7 @@
         const statusEl = document.getElementById('signinStatus');
         const email = emailInp ? emailInp.value.trim() : '';
         if (email && emailRe.test(email)) {
-          setFormStatus(statusEl, `Password reset instructions sent to ${email}.`, 'is-success');
+          setFormStatus(statusEl, `Demo only: no reset email was sent to ${email}.`, 'is-success');
         } else {
           setFormStatus(statusEl, 'Enter your email address above to receive reset instructions.', 'is-error');
           if (emailInp) emailInp.focus();
@@ -1425,7 +1478,26 @@
     /* Init */
     syncDeckHeight();
     rest();
-  })();
+  
+      document.querySelectorAll('.btn-oauth').forEach(b => b.addEventListener('click', () => {
+        const status = b.closest('form').querySelector('.form-status');
+        setFormStatus(status, 'Demo only: ' + b.textContent.trim() + ' sign-in is not connected.', '');
+      }));
+      const themeBtn = document.getElementById('themeBtn');
+      const root = document.documentElement;
+      const themeLabel = () => { themeBtn.textContent = root.dataset.theme === 'dark' ? 'Daylight' : 'Evening'; };
+      themeLabel();
+      themeBtn.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        const apply = () => { root.dataset.theme = next; themeLabel(); try { localStorage.setItem('theme', next); } catch (e) {} };
+        if (!document.startViewTransition || reduced.matches) return apply();
+        const r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        document.startViewTransition(apply).ready.then(() => root.animate(
+          { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+          { duration: 520, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }));
+      });
+    })();
   </script>
 </body>
 </html>
